@@ -1,0 +1,1 @@
+Capital reserves may be adjusted annually based on regulatory review.

@@ -1,0 +1,64 @@
+
+services:
+  api:
+    build: .
+    container_name: dynamic-rag-api
+    command: >
+      sh -lc "uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # When running inside containers, if you use the Ollama service below,
+      # point to ollama:11434 instead of localhost.
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      API_BASE: http://api:8000
+    volumes:
+      - ./.chroma:/app/.chroma
+      - ./watched_docs:/app/watched_docs
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ui:
+    build: .
+    container_name: dynamic-rag-ui
+    command: >
+      sh -lc "streamlit run frontend/streamlit_app.py --server.port 8501 --server.address 0.0.0.0"
+    ports:
+      - "8501:8501"
+    env_file: .env
+    environment:
+      API_BASE: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./watched_docs:/app/watched_docs
+    restart: unless-stopped
+
+  watcher:
+    build: .
+    container_name: dynamic-rag-watcher
+    command: >
+      sh -lc "python watcher.py"
+    env_file: .env
+    environment:
+      API_BASE: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./watched_docs:/app/watched_docs
+    restart: unless-stopped
+
+  # Optional: run Ollama inside Docker for fully self-contained setup
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

@@ -1,0 +1,23 @@
+{
+  "requirements.txt": 284,
+  ".env.example": 423,
+  "LICENSE": 1066,
+  ".gitignore": 95,
+  "README.md": 286,
+  "watcher.py": 2891,
+  "setup_venv.bat": 646,
+  "run_api.bat": 123,
+  "run_ui.bat": 142,
+  "run_watcher.bat": 74,
+  "run_all.bat": 157,
+  "stop_all.bat": 187,
+  "backend/app/models.py": 811,
+  "backend/app/store.py": 514,
+  "backend/app/main.py": 10808,
+  "frontend/streamlit_app.py": 5122,
+  "watched_docs/regulations_intro.txt": 48,
+  "watched_docs/market_update.md": 69,
+  "docs/ui_query.png": 8,
+  "docs/watcher.png": 8,
+  "docs/architecture.png": 8
+}

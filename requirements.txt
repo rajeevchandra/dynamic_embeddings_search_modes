@@ -1,0 +1,16 @@
+# ---- keep the rest of your file as-is above ----
+
+# Keep Pydantic flexible within v2
+pydantic>=2.7,<2.10
+
+# Vector DB (compatible with langchain-chroma 0.1.4; avoids 0.5.4/0.5.5)
+chromadb>=0.5.7,<0.6.0
+
+# LangChain — DO NOT pin langchain-core; let pip resolve it
+langchain>=0.2.17,<0.3.0
+langchain-community>=0.2.17,<0.3.0
+langchain-openai>=0.1.23,<0.2.0
+langchain-chroma==0.1.4
+
+watchdog==4.0.2
+rank-bm25==0.2.2
